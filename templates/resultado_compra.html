@@ -1,0 +1,12 @@
+{% extends "ejercicio1.html" %}
+
+{% block resultado %}
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <p>Nombre del cliente: {{ nombre }}</p>
+        <p>Total sin descuento: {{ total_sin_descuento }}</p>
+        <p>Descuento ({{ porcentaje }} %): {{ descuento }}</p>
+        <p><strong>Total a pagar: {{ total_a_pagar }}</strong></p>
+    {% endif %}
+{% endblock %}

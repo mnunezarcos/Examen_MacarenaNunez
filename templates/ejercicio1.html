@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="pagina-formulario">
+    <main class="tarjeta-formulario">
+        <h1>Cálculo de compras</h1>
+
+        <form class="formulario" action="{{ url_for('ejercicio1') }}" method="post">
+            <label for="nombre">Ingresa tu nombre</label>
+            <input type="text" id="nombre" name="nombre"
+                   value="{{ request.form.get('nombre', '') }}" required>
+
+            <label for="edad">Ingresa tu edad</label>
+            <input type="number" id="edad" name="edad" min="0" step="1"
+                   value="{{ request.form.get('edad', '') }}" required>
+
+            <label for="cantidad">Ingresa la cantidad de tarros de pintura a comprar</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" step="1"
+                   value="{{ request.form.get('cantidad', '') }}" required>
+
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% block resultado %}{% endblock %}
+    </main>
+</body>
+</html>
